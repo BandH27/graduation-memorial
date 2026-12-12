@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Graduation Memorial</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <span class="brand">Graduation Keepsake</span>
+            <div class="header-actions">
+                <button id="customize-btn" type="button" class="btn btn-secondary">Customize</button>
+                <button id="export-btn" type="button" class="btn btn-secondary">Export Backup</button>
+                <button id="import-btn" type="button" class="btn btn-secondary">Import Backup</button>
+                <input id="import-file-input" type="file" accept="application/json,.json" class="hidden" />
+                <button id="celebrate-btn" type="button" class="btn btn-primary">Celebrate Again</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Hero & Live Counter -->
+         <section class="hero card" aria-labelledy="graduate-name">
+            <p id="grad-institution" class="eyebrow">Your University / College</p>
+            <h1 id="graduate-name">Your Full Name</h1>
+            <p id="grad-diploma" class="diploma">Diploma /Program Name</p>
+            <p id="grad-tagline" class="tagline">A milestone earned through late nights, growth, and determination.</p>
+            <p id="grad-date-display" class="date-label">Ceremony Date: Not set yet</p>
+
+            <div class="counter-box">
+                <p id="counter-mode" class="counter-mode">Milestone Timer</p>
+                <div class="counter-grid">
+                    <div class="time-unit">
+                        <span id="days">0</span>
+                        <small>Days</small>
+                        </div>
+                        <div class="time-unit">
+                            <span id="hours">00</span>
+                            <small>Hours</small>
+                            </div>
+                            <div class="time-unit">
+                                <span id="minutes">00</span>
+                                <small>Minutes</small>
+                                </div>
+                                <div class="time-unit">
+                                    <span id="seconds">00</span>
+                                    <small>Seconds</small>
+                                    </div>
+                                    </div>
+                                    </div>
+                                    
+                                    <!-- Hidden by default until "Customize" is clicked -->
+                                     <form id="customize-form" class="editor-panel hidden">
+                                        <h2>Customize Graduation Details</h2>
+                                        <div class="form-row">
+                                            <label>
+                                                Full Name
+                                                <input type="text" id="input-name" required />
+                                            </label>
+                                            <label>
+                                                Diploma / Qualification
+                                                <input type="text" id="input-diploma" required />
+                                            </label>
+                                        </div>
+                                        <div class="form-row">
+                                            <label>
+                                                Institution 
+                                                <input type="text" id="input-institution" required />
+                                            </label>
+                                        </div>
+                                        <label>
+                                            Ceremony Date & <Time>
+                                                <input type="datetime-local" id="input-datetime" required />
+                                            </label>
+                                        </div>
+                                        <label>
+                                            Personal tagline
+                                            <input type="text" id="input-tagline" />
+                                        </label>
+                                        <div class="form-actions">
+                                            <button type="submit" class="btn btn-primary">Save Details</button>
+                                            <button type="button" id="cancel-customize-btn" class="btn btn-secondary">Cancel</button>
+                                        </div>
+                                     </form>
+         </section>
+
+
+         <!-- Letter to My Future Self -->
+          <section class="card" aria-labelledby="letter-heading">
+            <h2 id="letter-heading">Letter to My Future Self</h2>
+            <p class="section-note">Write what this day meant to you, whatyou hopeto remember, and where you want to go next.</p>
+            <textarea id="letter-text" rows="7" placeholder="Dear Future Me..."></textarea>
+            <div class="form-actions">
+                <button id="save-letter-btn" type="button" class="btn btn-primary">Save Letter</button>
+                <span id="letter-status" class="status-msg" role="status"></span>
+            </div>
+          </section>
+
+          <!-- Graduation Milestone Timeline -->
+           <section class="card" aria-labelledby="timeline-heading">
+            <h2 id="timeline-heading">Graduation Milestone Timeline</h2>
+            <form id="timeline-form" class="inline-form">
+                <input type="text" id="milestone-date" placeholder="Time or date (e.g., 9:30 Am or Dec 2026)" required />
+                <input type="text" id="milestone-title" placeholder="Moment title (e.g., Turning the Tassel)" required />
+                <input type="text" id="milestone-note" placeholder="Short memory note (optional)" />
+                <button type="submit" class="btn btn-primary">Add Milestone</button>
+            </form>
+            <ul id="timeline-list" class="timeline-list"></ul>
+           </section>
+
+           <!-- Keepsake Photo Gallery -->
+            <section class="card" aria-labelledby="gallery-heading">
+                <h2 id="gallery-heading">Keepsake Photo Gallery</h2>
+                <p class="section-note">Pick a photo from your device or paste an image path (such as <code>images/ceremony.jpg</code>) or URL</p>
+                <form id="gallery-form" class="inline-form">
+                    <input type="file" id="photo-file" accept="image/*" />
+                    <input type="text" id="photo-url" placeholder="Or image path / URL (e.g., images/grad.jpg)" />
+                    <input type="text" id="photo-caption" placeholder="Photo caption" required />
+                    <button type="submit" class="btn btn-primary">Add Photo</button>
+                </form>
+                <div id="gallery-grid" class="gallery-grid"></div>
+            </section>
+
+            <!-- Guestbook -->
+             <section class="card" aria-labelledby="guestbook-heading">
+                <h2 id="guestbook-heading">Guestbook & Words of Wisdom</h2>
+                <form id="guestbook-form" class="stack-form">
+                    <div class="form-row">
+                        <input type="text" id="guest-name" placeholder="Your name" required />
+                        <input type="text" id="guest-relation" placeholder="Relationship (e.g., Parent, Mentor, Classmate)" />
+                    </div>
+                    <textarea id="guest-message" row="3" placeholder="Write a congratulatory note or piece of advice..." required></textarea>
+                    <div class="form-actions">
+                    </form>
+                    <div id="guestbook-list" class="guestbook-list"></div>
+             </section>
+    </main>
+
+
+    <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+</body>
+</html>
+
