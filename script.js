@@ -32,8 +32,8 @@ I am rooting for you, always.`,
   timeline: [
     {
       date: "8:00 AM",
-      title: "Gown & Cap Photos",
-      note: "Morning photos with family before heading to the graduation square.",
+      title: "Morning Gown & Family Photos",
+      note: "Starting the day together before heading to the ceremony.",
     },
     {
       date: "10:30 AM",
@@ -42,19 +42,19 @@ I am rooting for you, always.`,
     },
     {
       date: "2:00 PM",
-      title: "Celebration Lunch",
-      note: "Gathering with loved ones and classmates to celebrate.",
+      title: "Celebration & Potraits",
+      note: "Celebrating with family, friends, and classmates.",
     },
   ],
 
   gallery: [
     {
       src: "images/ceremony.jpg",
-      caption: "Official graduation ceremony portrait",
+      caption: "Ceremony moment in academic regalia",
     },
     {
       src: "images/family.jpg",
-      caption: "With family after the ceremony",
+      caption: "Celebrating with family after the event",
     },
   ],
 
