@@ -11,7 +11,7 @@ const STORAGE_KEYS = {
 // ============================================================
 const DEFAULTS = {
   profile: {
-    name: "Kenneth Hildah Kageni",
+    name: "Kenneth Hildah Kagendi",
     degree: "Diploma in Law",
     institution: "Mount Kenya University",
     tagline: "Against all odds, I Kept going.Today I celebrate a journey of faith, determination and perseverance.Every step was worth it.",
