@@ -6,13 +6,72 @@ const STORAGE_KEYS = {
   guestbook: "gradMemorial_guestbook_v1",
 };
 
-const DEFAULT_PROFILE = {
-  name: "Your Full Name",
-  diploma: "Diploma in Law",
-  institution: "Your University",
-  tagline: "Celebrating the hard work, friendships, and new beginning.",
-  datetime: "",
+// ============================================================
+// EDIT THIS SECTION WITH YOUR REAL GRADUATION CONTENT
+// ============================================================
+const DEFAULTS = {
+  profile: {
+    name: "Kenneth Hildah Kageni",
+    degree: "Diploma in Law",
+    institution: "Mount Kenya University",
+    tagline: "Against all odds, I Kept going.Today I celebrate a journey of faith, determination and perseverance.Every step was worth it.",
+    // Use format YYYY-MM-DDTHH:MM (24-hour time)
+    datetime: "2026-12-04T00:00",
+  },
+
+  letter: `Dear Future Me,
+
+I hope when you read this, you are proud of the woman you have become.
+As I write this, I am celebrating a milestone that took more strength, patience and perseverance than I can put into words. The journey was not always smooth. There were moments of uncertainty, delays, disappointments and times when giving up seemed easier. But somehow, I kept going.
+I hope you never forget this version of yourself  the one who kept showing up even when things were difficult, who held on to her dreams even when the journey took longer than expected, and who refused to let circumstances define her future.
+I hope you have grown, explored, taken chances and achieved things that once seemed impossible. I hope you have found peace, financial freedom, genuine happiness and the courage to pursue everything your heart desires.
+Never become so consumed by where you want to go that you forget how far you have come. Stay humble, stay kind, keep learning and never be afraid to start again.
+Most importantly, remember that this graduation was not the finish line. It was the beginning of another chapter.
+I am rooting for you, always.`,
+
+  timeline: [
+    {
+      date: "8:00 AM",
+      title: "Gown & Cap Photos",
+      note: "Morning photos with family before heading to the graduation square.",
+    },
+    {
+      date: "10:30 AM",
+      title: "Conferment & Turning the Tassel",
+      note: "Officially conferred with the Diploma in Law.",
+    },
+    {
+      date: "2:00 PM",
+      title: "Celebration Lunch",
+      note: "Gathering with loved ones and classmates to celebrate.",
+    },
+  ],
+
+  gallery: [
+    {
+      src: "images/ceremony.jpg",
+      caption: "Official graduation ceremony portrait",
+    },
+    {
+      src: "images/family.jpg",
+      caption: "With family after the ceremony",
+    },
+  ],
+
+  guestbook: [
+    {
+      name: "Mom & Dad",
+      relation: "Parents",
+      message: "We are endlessly proud of your dedication and discipline. Congratulations!",
+    },
+    {
+      name: "Class of 2026",
+      relation: "Law Cohort",
+      message: "Here is to every moot court, group discussion, and late-night revision session.",
+    },
+  ],
 };
+// ============================================================
 
 function loadJSON(key, fallback) {
   try {
@@ -28,10 +87,10 @@ function saveJSON(key, value) {
 }
 
 // --- 1. Profile & Live Counter ---
-let profile = loadJSON(STORAGE_KEYS.profile, DEFAULT_PROFILE);
+let profile = loadJSON(STORAGE_KEYS.profile, DEFAULTS.profile);
 
 const elName = document.getElementById("graduate-name");
-const elDiploma = document.getElementById("grad-diploma");
+const elDegree = document.getElementById("grad-degree");
 const elInstitution = document.getElementById("grad-institution");
 const elTagline = document.getElementById("grad-tagline");
 const elDateDisplay = document.getElementById("grad-date-display");
@@ -46,10 +105,10 @@ const customizeForm = document.getElementById("customize-form");
 const cancelCustomizeBtn = document.getElementById("cancel-customize-btn");
 
 function renderProfile() {
-  elName.textContent = profile.name || DEFAULT_PROFILE.name;
-  elDiploma.textContent = profile.diploma || DEFAULT_PROFILE.diploma;
-  elInstitution.textContent = profile.institution || DEFAULT_PROFILE.institution;
-  elTagline.textContent = profile.tagline || DEFAULT_PROFILE.tagline;
+  elName.textContent = profile.name || DEFAULTS.profile.name;
+  elDegree.textContent = profile.degree || DEFAULTS.profile.degree;
+  elInstitution.textContent = profile.institution || DEFAULTS.profile.institution;
+  elTagline.textContent = profile.tagline || DEFAULTS.profile.tagline;
 
   if (profile.datetime) {
     const dt = new Date(profile.datetime);
@@ -90,7 +149,7 @@ function updateCounter() {
 
 customizeBtn.addEventListener("click", () => {
   document.getElementById("input-name").value = profile.name;
-  document.getElementById("input-diploma").value = profile.diploma;
+  document.getElementById("input-degree").value = profile.degree;
   document.getElementById("input-institution").value = profile.institution;
   document.getElementById("input-tagline").value = profile.tagline;
   document.getElementById("input-datetime").value = profile.datetime;
@@ -121,7 +180,7 @@ const letterTextarea = document.getElementById("letter-text");
 const saveLetterBtn = document.getElementById("save-letter-btn");
 const letterStatus = document.getElementById("letter-status");
 
-letterTextarea.value = loadJSON(STORAGE_KEYS.letter, "");
+letterTextarea.value = loadJSON(STORAGE_KEYS.letter, DEFAULTS.letter);
 
 saveLetterBtn.addEventListener("click", () => {
   saveJSON(STORAGE_KEYS.letter, letterTextarea.value);
@@ -132,7 +191,7 @@ saveLetterBtn.addEventListener("click", () => {
 });
 
 // --- 3. Milestones Timeline ---
-let timeline = loadJSON(STORAGE_KEYS.timeline, []);
+let timeline = loadJSON(STORAGE_KEYS.timeline, [...DEFAULTS.timeline]);
 const timelineForm = document.getElementById("timeline-form");
 const timelineList = document.getElementById("timeline-list");
 
@@ -183,7 +242,7 @@ timelineForm.addEventListener("submit", (e) => {
 });
 
 // --- 4. Photo Gallery ---
-let gallery = loadJSON(STORAGE_KEYS.gallery, []);
+let gallery = loadJSON(STORAGE_KEYS.gallery, [...DEFAULTS.gallery]);
 const galleryForm = document.getElementById("gallery-form");
 const galleryGrid = document.getElementById("gallery-grid");
 
@@ -252,7 +311,7 @@ galleryForm.addEventListener("submit", (e) => {
 });
 
 // --- 5. Guestbook ---
-let guestbook = loadJSON(STORAGE_KEYS.guestbook, []);
+let guestbook = loadJSON(STORAGE_KEYS.guestbook, [...DEFAULTS.guestbook]);
 const guestbookForm = document.getElementById("guestbook-form");
 const guestbookList = document.getElementById("guestbook-list");
 
@@ -329,7 +388,8 @@ function escapeHTML(str) {
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 }
-//--- 7. JSON Backup Export & Import ---
+
+// --- 7. JSON Backup Export & Import ---
 const exportBtn = document.getElementById("export-btn");
 const importBtn = document.getElementById("import-btn");
 const importFileInput = document.getElementById("import-file-input");
@@ -342,8 +402,9 @@ exportBtn.addEventListener("click", () => {
     letter: letterTextarea.value,
     timeline,
     gallery,
-    guestbook
+    guestbook,
   };
+
   const blob = new Blob([JSON.stringify(backupData, null, 2)], {
     type: "application/json",
   });
@@ -368,7 +429,7 @@ importFileInput.addEventListener("change", (e) => {
     try {
       const data = JSON.parse(reader.result);
       if (data.profile) {
-        profile = { ...DEFAULT_PROFILE, ...data.profile };
+        profile = { ...DEFAULTS.profile, ...data.profile };
         saveJSON(STORAGE_KEYS.profile, profile);
       }
       if (typeof data.letter === "string") {
@@ -379,7 +440,7 @@ importFileInput.addEventListener("change", (e) => {
         timeline = data.timeline;
         saveJSON(STORAGE_KEYS.timeline, timeline);
       }
-      if (Array.isArray(data.gallery)){
+      if (Array.isArray(data.gallery)) {
         gallery = data.gallery;
         saveJSON(STORAGE_KEYS.gallery, gallery);
       }
@@ -395,15 +456,13 @@ importFileInput.addEventListener("change", (e) => {
       launchConfetti();
       alert("Backup restored successfully!");
     } catch {
-      alert("Could not read that JSON file.Please select a valid backup file.");
+      alert("Could not read that JSON file. Please select a valid backup file.");
     } finally {
       importFileInput.value = "";
     }
   };
   reader.readAsText(file);
 });
-
-
 
 // Initial render & 1-second timer tick
 renderProfile();
